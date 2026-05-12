@@ -1,0 +1,39 @@
+# 1. Update our toolbox one last time
+!pip install -U google-genai pyTelegramBotAPI
+
+import telebot
+from google import genai
+
+# 2. Your Secret Keys (Keep these safe!)
+TELEGRAM_TOKEN = "8630628364:AAG349qz_VuG2zXjg5fgSTcQ2a0sWvzkRG4"
+GOOGLE_API_KEY = "AIzaSyAF4hd7zPHgNqBCPUqDXry5VIymtmK-S04"
+
+# 3. Setup the Newest Brain (May 2026 Edition)
+client = genai.Client(api_key=GOOGLE_API_KEY)
+
+# This is the "Freshly Released" model for May 2026!
+MODEL_ID = "gemini-3.1-flash-lite"
+
+# 4. Connect to Telegram
+bot = telebot.TeleBot(TELEGRAM_TOKEN)
+
+@bot.message_handler(func=lambda message: True)
+def handle_message(message):
+    try:
+        print(f"👂 User said: {message.text}")
+
+        # The 2026 way to get an answer
+        response = client.models.generate_content(
+            model=MODEL_ID,
+            contents=message.text
+        )
+
+        bot.reply_to(message, response.text)
+        print("✅ Success! Sent response.")
+
+    except Exception as e:
+        print(f"❌ Error logic: {e}")
+        bot.reply_to(message, "I'm recalibrating to the newest satellite. Try again!")
+
+print("🚀 JORDANO BOT 3.0 IS LIVE! Go test it on Telegram!")
+bot.polling()
